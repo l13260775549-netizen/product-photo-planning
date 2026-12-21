@@ -1,0 +1,4 @@
+interface:
+  display_name: "商业摄影空间与机位规划"
+  short_description: "商品场景直出前，统一拍摄视角、商品比例、摆放与人物动作"
+  default_prompt: "用 $product-photo-planning 根据实物图和尺寸安排空间与机位，按我要求的范围处理商品场景图。"
