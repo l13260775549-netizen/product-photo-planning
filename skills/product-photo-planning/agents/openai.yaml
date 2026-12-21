@@ -1,4 +1,4 @@
 interface:
-  display_name: "产品场景全局透视约束"
-  short_description: "适用于所有产品，生成前统一主体与环境的机位和透视，成图后复核"
-  default_prompt: "用 $product-photo-planning 让产品和整个场景共用一个拍摄视点，按我的要求规划、生成、修改或检查画面。"
+  display_name: "全场景摄影空间与透视规划"
+  short_description: "适用于所有产品，生成前统一整张图的空间与机位，成图后复核透视、比例和光影"
+  default_prompt: "用 $product-photo-planning 统一画面中所有物体和环境的拍摄视点，按我的要求规划、生成、修改或检查画面。"
