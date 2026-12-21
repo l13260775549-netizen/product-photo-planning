@@ -1,4 +1,4 @@
 interface:
-  display_name: "商业摄影空间与机位规划"
-  short_description: "商品场景直出前，统一拍摄视角、商品比例、摆放与人物动作"
-  default_prompt: "用 $product-photo-planning 根据实物图和尺寸安排空间与机位，按我要求的范围处理商品场景图。"
+  display_name: "产品场景全局透视约束"
+  short_description: "适用于所有产品，生成前统一主体与环境的机位和透视，成图后复核"
+  default_prompt: "用 $product-photo-planning 让产品和整个场景共用一个拍摄视点，按我的要求规划、生成、修改或检查画面。"
