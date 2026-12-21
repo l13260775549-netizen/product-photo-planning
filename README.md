@@ -1,38 +1,30 @@
-# 商业摄影空间与机位规划
+# Image 2.6 全局透视约束
 
-`product-photo-planning` 是一个给 Codex 用的中文 Skill。做电商场景图时，它先检查商品怎么摆、相机从哪里拍，以及哪些细节可能被挡住。也可以只用它评审已有图片。
+**一张图，一个机位。**
 
-比如，同款餐盒排了三排，后排却显得又小又矮。把相机抬高能减少遮挡，但也会让盒身看起来更薄。这个 Skill 会结合盒子的实际尺寸，比较换机位、拉开排距和错开摆放的效果。
+`product-photo-planning` 是一个用于 Codex 的通用 Skill。它把同一套透视规则写进 Image 2.6 的生成指令，让主体、人物、道具和环境看起来像是同一台相机一次拍下的。
 
-## 安装
+有时，单看每个元素都很真实，放在一起却像拼贴。一个常见原因是主体换了拍摄角度，背景还保留着原来的视角。
 
-下载仓库 ZIP 并解压，把 [skills/product-photo-planning](skills/product-photo-planning) 这个文件夹完整复制到 `~/.agents/skills/`。安装后应能找到 `~/.agents/skills/product-photo-planning/SKILL.md`。在 Codex 中新开一个对话，输入 `$product-photo-planning` 调用。
+## 怎样统一整张图的透视
 
-## 试一试
+先确定相机在哪里、朝哪拍、能拍到多大范围。然后暂时把主产品遮住，看看前景、道具和远处的环境能不能自然地连起来。再把产品放回去，检查它是否融入同一个空间。
 
-附上商品图，说明实物尺寸和希望保留的细节。下面这个例子只做规划。
+- **角度**　从这个机位看过去，能看到哪些物体的顶面，又能看到哪些物体的底面？
+- **透视线**　在普通镜头下，现实中同一方向的平行线是否保持平行或汇向同一个消失点？被挡住的边线在另一侧能否接上？
+- **远近与大小**　物体的大小变化是否符合它的实际尺寸、朝向和离镜头的距离？
+- **接触与遮挡**　物体是否贴合支撑面？从镜头看过去，谁会挡住谁？
 
-```text
-用 $product-photo-planning 帮我安排五只同款餐盒的机位。
-每只长 20 cm、宽 15 cm、高 6 cm，台面可用范围是 78 × 80 cm。
-从近到远摆成 2、2、1 三排。要能数清五只，还要看清后排盒身。
-请给出摆法和机位，解释取舍，先不出图。
-```
+同一个机位可以同时看到低处物体的顶面和高处物体的底面。物体各有朝向，画面里的线也可以有不同的消失点。
 
-查看[餐盒实例](skills/product-photo-planning/references/meal-prep.md)，可以对比三种机位下的遮挡和取景范围。
+换机位时，整张图的透视一起调整。保留原背景、只替换主体时，新主体沿用背景的拍摄视角。生成前把这些关系写进指令，出图后再对照画面复核。
 
-## 可选的取景计算
+这条指令适用于不同品类和场景。每张图都可以单独选择机位。
 
-如果商品同高、横向摆放在平整台面上，可以在仓库根目录运行下面的命令。只需 Python 3 标准库，无需联网。
+## 安装与使用
 
-```sh
-python3 skills/product-photo-planning/scripts/framing.py --item 20 15 6 --rows 2 2 1 --offsets 0 0 11.5 --gaps 3 14 --camera 109 200 28 --vfov 17.5 --surface 78 80
-```
+1. [下载仓库 ZIP](https://github.com/l13260775549-netizen/product-photo-planning/archive/refs/heads/main.zip) 并解压。
+2. 把 [skills/product-photo-planning](skills/product-photo-planning) 文件夹完整复制到 `~/.agents/skills/`。
+3. 在 Codex 新对话中输入 `$product-photo-planning`，接着描述你想生成、修改或检查的画面。
 
-这组参数下，五只盒子共占 **43 × 73 cm**。在默认的 950 × 1188 px 画幅中，前排盒身正面约高 101 px，最后两排之间约有 13 px 的纵向空隙。
-
-计算采用直壁长方体近似。斜放、堆叠、手持或异形商品需要结合实物图判断。脚本只估算取景，实际出图需要可用的图像生成工具。详见[参数与计算依据](skills/product-photo-planning/references/framing.md)。
-
-## 调整默认设置
-
-[技能说明](skills/product-photo-planning/SKILL.md) 保留了原项目的竖版画幅、场景和人物风格偏好。用于其他项目时，可以在对话中指定自己的画幅与风格。
+[查看完整指令](skills/product-photo-planning/SKILL.md) · [了解取景估算方法](skills/product-photo-planning/references/framing.md)
